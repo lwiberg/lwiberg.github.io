@@ -13,6 +13,14 @@
   <div id="header-include"></div>
 
   <main class="contact-page">
+    <div class="contact-background" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 700px)" srcset="contact-tunnel-mobile.webp">
+        <img src="contact-tunnel-desktop.webp" alt="" fetchpriority="high">
+      </picture>
+      <video class="contact-background-video" muted loop playsinline preload="none"
+        data-desktop-src="contact-tunnel-desktop.mp4" data-mobile-src="contact-tunnel-mobile.mp4"></video>
+    </div>
     <section class="contact-banner" aria-labelledby="contact-title">
       <h1 id="contact-title" class="contact-banner-line contact-banner-line-shy contact-banner-stretch"><span>dont be shy</span></h1>
       <p class="contact-banner-line contact-banner-line-touch contact-banner-stretch"><span>get in touch</span></p>
@@ -34,6 +42,7 @@
           <img src="/images/linkedin-icon.webp" alt="">
         </a>
       </div>
+      <button type="button" class="contact-background-toggle" hidden>Pause background</button>
     </footer>
     <p class="contact-copy-message" role="status" aria-live="polite" data-contact-copy-message></p>
   </main>
