@@ -1731,6 +1731,19 @@ canvas[data-text] {
 
 .about-faq-answer { padding: 0 0 1.5rem; }
 
+.about-faq-answer-with-image {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.about-faq-image {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+}
+
 .about-faq-answer p {
   max-width: 60rem;
   font-family: 'Poppins', sans-serif;
@@ -1753,6 +1766,13 @@ canvas[data-text] {
 
 @media (max-width: 900px) {
   .about-faq { width: auto; margin: 0 1.25rem; }
+}
+
+@media (max-width: 700px) {
+  .about-faq-answer-with-image {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
 }
 
 /* ---- Contact page ---------------------------------------------------- */
@@ -1848,6 +1868,15 @@ canvas[data-text] {
   text-align: left;
   -webkit-user-select: text;
   user-select: text;
+}
+
+.contact-banner-line-email::after {
+  content: '\2197';
+  flex: none;
+  margin-left: auto;
+  padding-left: 0.3em;
+  font-size: 0.75em;
+  line-height: 1;
 }
 
 .contact-banner-line-email:hover,
