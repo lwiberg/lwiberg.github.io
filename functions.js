@@ -631,6 +631,61 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+  const video = document.querySelector('.contact-background-video');
+  const toggle = document.querySelector('.contact-background-toggle');
+  if (!video || !toggle) return;
+
+  const mobile = window.matchMedia('(max-width: 700px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let userPaused = false;
+
+  const updatePlayback = () => {
+    if (reducedMotion.matches) {
+      video.pause();
+      video.classList.remove('is-playing');
+      toggle.hidden = true;
+      if (video.hasAttribute('src')) {
+        video.removeAttribute('src');
+        video.load();
+      }
+      return;
+    }
+
+    const source = mobile.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+    if (video.getAttribute('src') !== source) {
+      toggle.hidden = !userPaused;
+      video.classList.remove('is-playing');
+      video.src = source;
+    }
+
+    if (document.hidden || userPaused) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
+    }
+  };
+
+  video.addEventListener('playing', () => {
+    video.classList.add('is-playing');
+    toggle.hidden = false;
+  });
+  video.addEventListener('error', () => {
+    video.classList.remove('is-playing');
+    toggle.hidden = true;
+  });
+  toggle.addEventListener('click', () => {
+    userPaused = !userPaused;
+    toggle.textContent = userPaused ? 'Play background' : 'Pause background';
+    updatePlayback();
+  });
+
+  mobile.addEventListener('change', updatePlayback);
+  reducedMotion.addEventListener('change', updatePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
+  updatePlayback();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
   const background = document.querySelector('.homepage-background');
   const video = background?.querySelector('.homepage-background-video');
   const toggle = background?.querySelector('.homepage-background-toggle');
